@@ -9,7 +9,7 @@ Closes 100% of `Erdos128.erdos_128.R2.H1` (Norin-Yepremyan 2015 threshold `5n/14
 -/
 
 -- Step Erdos128.erdos_128.R2.H1: hypothesis H1 of reduction Erdos128.erdos_128.R2
--- Credit: @iskamag
+-- Original formal proof credited in the upstream history.
 
 namespace Erdos128R2H1
 
@@ -18,8 +18,8 @@ open Finset SimpleGraph
 /-- Indicator bound: `(if p then 1 else 0) <= 1`. -/
 lemma ite_one_le (p : Prop) [Decidable p] : (if p then 1 else 0) ≤ 1 := by split_ifs <;> omega
 
-lemma fin5_shift_1 (i r : Fin 5) : i + 1 + r = i + r + 1 := by fin_cases i <;> fin_cases r <;> decide
-lemma fin5_shift_4 (i r : Fin 5) : i + r + 4 = i + 4 + r := by fin_cases i <;> fin_cases r <;> decide
+lemma fin5_shift_1 (i r : Fin 5) : i + 1 + r = i + r + 1 := by ac_rfl
+lemma fin5_shift_4 (i r : Fin 5) : i + r + 4 = i + 4 + r := by ac_rfl
 
 /-- The 11 independent-set indicator vectors of C_5. -/
 lemma c5_indep_cases {b0 b1 b2 b3 b4 : ℕ}
@@ -53,10 +53,8 @@ lemma cap_case0 {b0 b1 b2 b3 b4 bv : ℕ}
     (n3 : bv + b2 + b4 ≤ 2) (n4 : bv + b3 + b0 ≤ 2) :
     b0 + (b1 + (b2 + (b3 + (b4 + bv)))) ≤ 2 := by
   rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> omega
+    h | h | h | h | h | h | h | h | h | h | h <;>
+    rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> omega
 
 lemma cap_case1 {b0 b1 b2 b3 b4 bv bw0 bz0 bz2 bz3 : ℕ}
     (hb0 : b0 ≤ 1) (hb1 : b1 ≤ 1) (hb2 : b2 ≤ 1) (hb3 : b3 ≤ 1) (hb4 : b4 ≤ 1) (hbv : bv ≤ 1)
@@ -68,10 +66,8 @@ lemma cap_case1 {b0 b1 b2 b3 b4 bv bw0 bz0 bz2 bz3 : ℕ}
     (z3v : bv + bz3 ≤ 1) (z33 : b3 + bz3 ≤ 1) :
     2 * b0 + (b1 + (2 * b2 + (2 * b3 + (b4 + (4 * bv + (bw0 + (2 * bz0 + (bz2 + bz3)))))))) ≤ 6 := by
   rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> omega
+    h | h | h | h | h | h | h | h | h | h | h <;>
+    rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> omega
 
 lemma cap_case2 {b0 b1 b2 b3 b4 bv bw0 bw1 bz3 : ℕ}
     (hb0 : b0 ≤ 1) (hb1 : b1 ≤ 1) (hb2 : b2 ≤ 1) (hb3 : b3 ≤ 1) (hb4 : b4 ≤ 1) (hbv : bv ≤ 1)
@@ -82,10 +78,8 @@ lemma cap_case2 {b0 b1 b2 b3 b4 bv bw0 bw1 bz3 : ℕ}
     (z3v : bv + bz3 ≤ 1) (z33 : b3 + bz3 ≤ 1) :
     b0 + (b1 + (2 * b2 + (3 * b3 + (2 * b4 + (2 * bv + (bw0 + (bw1 + bz3))))))) ≤ 5 := by
   rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> omega
+    h | h | h | h | h | h | h | h | h | h | h <;>
+    rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> omega
 
 lemma cap_case3 {b0 b1 b2 b3 b4 bv bw0 bw2 bz0 bz2 : ℕ}
     (hb0 : b0 ≤ 1) (hb1 : b1 ≤ 1) (hb2 : b2 ≤ 1) (hb3 : b3 ≤ 1) (hb4 : b4 ≤ 1) (hbv : bv ≤ 1)
@@ -99,10 +93,8 @@ lemma cap_case3 {b0 b1 b2 b3 b4 bv bw0 bw2 bz0 bz2 : ℕ}
   have hbv' : bv = 0 ∨ bv = 1 := by omega
   rcases hbv' with rfl | rfl
   · rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
+      h | h | h | h | h | h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
   · omega
 
 lemma cap_case4 {b0 b1 b2 b3 b4 bv bw0 bw1 bw2 : ℕ}
@@ -116,10 +108,8 @@ lemma cap_case4 {b0 b1 b2 b3 b4 bv bw0 bw1 bw2 : ℕ}
   have hbv' : bv = 0 ∨ bv = 1 := by omega
   rcases hbv' with rfl | rfl
   · rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
+      h | h | h | h | h | h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
   · omega
 
 lemma cap_case5 {b0 b1 b2 b3 b4 bv bw0 bw1 bw3 bz3 : ℕ}
@@ -134,10 +124,8 @@ lemma cap_case5 {b0 b1 b2 b3 b4 bv bw0 bw1 bw3 bz3 : ℕ}
   have hbv' : bv = 0 ∨ bv = 1 := by omega
   rcases hbv' with rfl | rfl
   · rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
+      h | h | h | h | h | h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
   · omega
 
 lemma cap_case6 {b0 b1 b2 b3 b4 bv bw0 bw1 bw2 bw3 : ℕ}
@@ -152,10 +140,8 @@ lemma cap_case6 {b0 b1 b2 b3 b4 bv bw0 bw1 bw2 bw3 : ℕ}
   have hbv' : bv = 0 ∨ bv = 1 := by omega
   rcases hbv' with rfl | rfl
   · rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
+      h | h | h | h | h | h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
   · omega
 
 lemma cap_case7 {b0 b1 b2 b3 b4 bv bw0 bw1 bw2 bw3 bw4 : ℕ}
@@ -171,10 +157,8 @@ lemma cap_case7 {b0 b1 b2 b3 b4 bv bw0 bw1 bw2 bw3 bw4 : ℕ}
   have hbv' : bv = 0 ∨ bv = 1 := by omega
   rcases hbv' with rfl | rfl
   · rcases c5_indep_cases hb0 hb1 hb2 hb3 hb4 e01 e12 e23 e34 e40 with
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ |
-      ⟨rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
+      h | h | h | h | h | h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;> linarith
   · omega
 
 /-- All 32 subsets of Z_5 are cyclic rotations of 8 canonical subsets (no reflection needed). -/
@@ -287,15 +271,7 @@ theorem colorable_three_of_fourteen_fifths {V : Type} [Fintype V] (G : SimpleGra
   have h3dv : n < 3 * #I := by have := hdeg v; change 5 * n ≤ 14 * #I at this; omega
   let S : Set V := {w : V | w ∉ I}
   let H : SimpleGraph S := M.induce S
-  have hH_TF : H.CliqueFree 3 := by
-    intro t ht
-    apply hMTF (t.image Subtype.val)
-    refine ⟨?_, ?_⟩
-    · intro x hx y hy hxy
-      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hx)
-      obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hy)
-      exact ht.1 ha hb (fun hab => hxy (congrArg Subtype.val hab))
-    · rw [Finset.card_image_of_injective _ Subtype.val_injective, ht.2]
+  have hH_TF : H.CliqueFree 3 := hMTF.comap (SimpleGraph.Embedding.induce S).isContained
   have hH_not2 : ¬ H.Colorable 2 := by
     rintro ⟨c2⟩
     apply hnot3
